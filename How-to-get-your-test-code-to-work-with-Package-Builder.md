@@ -22,9 +22,9 @@ The os dependent, linux and osx, folders have scripts that are unique for the os
 
 If a particular script is not needed there is no need to include it in the repository containing the test setup scripts.
 
-In your project repo add a new .travis.yml file. As a reference, take a look at the following file: https://github.com/IBM-Swift/Kitura-redis/blob/master/.travis.yml
+In your project repo update the .travis.yml file to include the cloning of the test script repository. As a reference, take a look at the following file: https://github.com/IBM-Swift/Kitura-redis/blob/master/.travis.yml
 
-Be sure to notice that in that repository travis file the do the following:
+Be sure to notice that in that repository travis file the following:
 
 ```
 before_install:
@@ -32,7 +32,7 @@ before_install:
   - git submodule update --init --remote --merge --recursive
 ```
 
-This is will clone the test script repository into your repository during the travis build.
+By taking the above lines, replacing "{test script repository}", will clone the test script repository into your repository during the travis build.
 
 During the following travis step:
 
@@ -41,5 +41,5 @@ script:
   - ./Package-Builder/build-package.sh $TRAVIS_BUILD_DIR
 ```
 
-This will invoke the Package-Builder script to compile and test everything.
+Package-Builder will be invoked to compile and test everything.  If your test script repository was cloned and in the format listed above then the test scripts will get invoked and the test cases will pass.
 
