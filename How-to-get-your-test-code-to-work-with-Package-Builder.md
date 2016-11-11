@@ -1,0 +1,45 @@
+If you need specific packages install or Services running, there is a way to get that accomplished so that Package-Builder will automatically run your scripts before and after the tests have run.  Take a look at the following repo: https://github.com/IBM-Swift/Kitura-CI. 
+
+The setup of the test script repository has the following format:
+
+```
+{Project Name}
+   - common
+   - linux
+   - osx
+```
+
+In the repository listed above you will find folders for two projects, Kitura-Session-Redis and Kitura-redis.  These contain the scripts needed to update the system so that their test cases run.  Under the common, linux, and osx folders you can have the following files:
+
+```
+before_tests.sh
+after_tests.sh
+```
+
+Depending on your needs, you may need scripts for each one of those folders... 
+
+The os dependent, linux and osx, folders have scripts that are unique for the os in question.  The common folder has scripts that are common to both os's.  For instance, look at https://github.com/IBM-Swift/Kitura-CI/blob/master/Kitura-redis/linux/before_tests.sh and https://github.com/IBM-Swift/Kitura-CI/blob/master/Kitura-Session-Redis/linux/before_tests.sh. These two scripts are responsible for installing redis. You can then take similar steps to install things needed for your tests.
+
+If a particular script is not needed there is no need to include it in the repository containing the test setup scripts.
+
+In your project repo add a new .travis.yml file. As a reference, take a look at the following file: https://github.com/IBM-Swift/Kitura-redis/blob/master/.travis.yml
+
+Be sure to notice that in that repository travis file the do the following:
+
+```
+before_install:
+  - git clone {test script repository}
+  - git submodule update --init --remote --merge --recursive
+```
+
+This is will clone the test script repository into your repository during the travis build.
+
+During the following travis step:
+
+```
+script:
+  - ./Package-Builder/build-package.sh $TRAVIS_BUILD_DIR
+```
+
+This will invoke the Package-Builder script to compile and test everything.
+
