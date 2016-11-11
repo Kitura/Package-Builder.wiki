@@ -28,11 +28,11 @@ Be sure to notice that in that repository travis file the following:
 
 ```
 before_install:
-  - git clone {test script repository}
+  - git clone https://github.com/IBM-Swift/Kitura-CI.git
   - git submodule update --init --remote --merge --recursive
 ```
 
-By taking the above lines, replacing "{test script repository}", will clone the test script repository into your repository during the travis build.
+By taking the above lines, replacing Kitura-CI with yours, will clone the test script repository into your repository during the travis build.
 
 During the following travis step:
 
