@@ -20,5 +20,5 @@ Need to add an ignore line to it so that it will look like this:
 [submodule "Package-Builder"]
 	path = Package-Builder
 	url = https://github.com/IBM-Swift/Package-Builder.git
-	ignore = all
+	**ignore = all**
 ```
