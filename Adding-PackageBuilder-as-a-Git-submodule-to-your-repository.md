@@ -1,4 +1,4 @@
-To include Package-Builder as part of your repository issue the following command:
+To include PackageBuilder as part of your repository issue the following command:
 
 ```
 git submodule include https://github.com/IBM-Swift/Package-Builder.git
