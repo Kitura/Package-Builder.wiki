@@ -14,7 +14,7 @@ The created `.gitmodules` will look like this:
 	url = https://github.com/IBM-Swift/Package-Builder.git
 ```
 
-Need to add an ignore line to it so that it will look like this:
+You should add an ignore line to it so that it will look like this:
 
 ```
 [submodule "Package-Builder"]
