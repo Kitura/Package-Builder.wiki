@@ -1,4 +1,4 @@
-If you need specific packages installed or services running, there is a way to get that accomplished so that Package-Builder will automatically run your scripts before and after the tests have run.  Take a look at the following repo: https://github.com/IBM-Swift/Kitura-CI. 
+If you need specific packages installed or services running, there is a way to get that accomplished with PackageBuilder. You can configure it so that it will automatically run your custom scripts before and after your tests execute.  Take a look at the following repo: https://github.com/IBM-Swift/Kitura-CI. 
 
 The setup of the test script repository has the following format:
 
