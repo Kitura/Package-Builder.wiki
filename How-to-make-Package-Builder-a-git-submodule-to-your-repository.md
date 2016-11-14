@@ -6,7 +6,7 @@ git submodule include https://github.com/IBM-Swift/Package-Builder.git
 
 That command will include Package-Builder as a submodule to your repository and include a file named _.gitmodules_.  This file will need to be modified slightly so that when the submodule is initialized it won't count as changes to your repository.
 
-The created .gitmodules will look like this:
+The created `.gitmodules` will look like this:
 
 ```
 [submodule "Package-Builder"]
