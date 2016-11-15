@@ -1,9 +1,16 @@
-If you need specific packages installed or services running, there is a way to get that accomplished with PackageBuilder. You can configure it so that it will automatically run your custom scripts before and after your tests execute.  Take a look at the following repo: https://github.com/IBM-Swift/Kitura-CI. 
-
-The setup of the test script repository has the following format:
+If you need specific packages installed or services running, there is a way to get that accomplished with PackageBuilder. You can configure it so that it will automatically run your custom scripts before and after your tests execute.  Create a test script repository that has the following format:
 
 ```
 {Project Name}
+   - common
+   - linux
+   - osx
+```
+
+{Project Name} is the name of your repository that you will be using this test script repository with.  For example if your repository was named "TESTME" then the directory structure layout in the test script repository will be the following:
+
+```
+TESTME
    - common
    - linux
    - osx
@@ -42,4 +49,3 @@ script:
 ```
 
 Package-Builder will be invoked to compile and test everything.  If your test script repository was cloned and in the format listed above then the test scripts will get invoked and the test cases will pass.
-
