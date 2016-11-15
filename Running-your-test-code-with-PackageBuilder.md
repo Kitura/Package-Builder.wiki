@@ -31,9 +31,7 @@ The platform dependent folders (i.e. `linux`, `osx`) have scripts that are speci
 
 If a particular script is not needed, then there is no need to include it in the repository containing the test setup scripts.
 
-In your project repo update the .travis.yml file to include the cloning of the test script repository. As a reference, take a look at the following file: https://github.com/IBM-Swift/Kitura-redis/blob/master/.travis.yml
-
-Be sure to notice that in that repository travis file the following:
+Once you have created and configures your CI test repository, you should update your `.travis.yml` file so that it clones your CI test repository. As a reference, take a look at the following file: https://github.com/IBM-Swift/Kitura-redis/blob/master/.travis.yml. You should see the following code in the `.travis.yml` file:
 
 ```
 before_install:
@@ -41,7 +39,7 @@ before_install:
   - git submodule update --init --remote --merge --recursive
 ```
 
-By taking the above lines, replacing Kitura-CI with your test script repository, will clone the test script repository into your repository during the travis build.
+By taking the above lines and replacing `Kitura-CI` with your CI test repository, you will then clone the corresponding CI test repository into your repository during the Travis CI build.
 
 During the following travis step:
 
