@@ -41,11 +41,10 @@ before_install:
 
 By taking the above lines and replacing `Kitura-CI` with your CI test repository, you will then clone the corresponding CI test repository into your repository during the Travis CI build.
 
-During the following travis step:
+During the following Travis CI build step, PackageBuilder will be invoked to compile and test your project.  If your CI test repository was cloned (as documented above), then the test scripts will get invoked and the test cases will be executed:
 
 ```
 script:
   - ./Package-Builder/build-package.sh $TRAVIS_BUILD_DIR
 ```
 
-Package-Builder will be invoked to compile and test everything.  If your test script repository was cloned and in the format listed above then the test scripts will get invoked and the test cases will pass.
