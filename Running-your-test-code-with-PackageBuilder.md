@@ -7,10 +7,10 @@ If you need specific packages installed or services running, there is a way to g
    - osx
 ```
 
-{Project Name} is the name of your repository that you will be using the test CI test repository with.  For example if your repository was named "TESTME" then the directory structure layout in the CI test repository will be the following:
+{Project Name} is the name of your repository that you will be using the test CI test repository with.  For example, if your project repository was named "MyProject", then the directory structure layout in the CI test repository will be the following:
 
 ```
-TESTME
+MyProject
    - common
    - linux
    - osx
@@ -18,18 +18,18 @@ TESTME
 
 An example of a CI test repository can be viewed at the following URL: https://github.com/IBM-Swift/Kitura-CI
 
-In the `Kitura-CI` repository, you will find folders for two projects, Kitura-Session-Redis and Kitura-redis.  These contain the scripts needed to update the system so that their test cases run.  Under the `common`, `linux`, and `osx` folders you can have the following files:
+In the `Kitura-CI` repository, you will find folders for two projects, `Kitura-Session-Redis` and `Kitura-redis`.  These contain the scripts needed to update the system so that their test cases run.  Under the `common`, `linux`, and `osx` folders you can have the following files:
 
 ```
 before_tests.sh
 after_tests.sh
 ```
 
-Depending on your needs, you may need scripts for each one of those folders... 
+Depending on your needs, you may need scripts for each one of those folders.
 
-The OS dependent, linux and osx, folders have scripts that are unique for the OS's in question.  The common folder has scripts that are common to both OS's.  For instance, look at https://github.com/IBM-Swift/Kitura-CI/blob/master/Kitura-redis/linux/before_tests.sh and https://github.com/IBM-Swift/Kitura-CI/blob/master/Kitura-Session-Redis/linux/before_tests.sh. These two scripts are responsible for installing redis. You can then take similar steps to install things needed for your tests.
+The platform dependent folders (i.e. `linux`, `osx`) have scripts that are specific to the corresponding operating system.  The common folder has scripts that are common to both platforms.  For instance, look at https://github.com/IBM-Swift/Kitura-CI/blob/master/Kitura-redis/linux/before_tests.sh and https://github.com/IBM-Swift/Kitura-CI/blob/master/Kitura-Session-Redis/linux/before_tests.sh. These two scripts are responsible for installing redis. You can then take similar steps to install software components needed for your tests.
 
-If a particular script is not needed there is no need to include it in the repository containing the test setup scripts.
+If a particular script is not needed, then there is no need to include it in the repository containing the test setup scripts.
 
 In your project repo update the .travis.yml file to include the cloning of the test script repository. As a reference, take a look at the following file: https://github.com/IBM-Swift/Kitura-redis/blob/master/.travis.yml
 
