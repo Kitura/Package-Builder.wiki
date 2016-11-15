@@ -1,4 +1,4 @@
-If you need specific packages installed or services running, there is a way to get that accomplished with PackageBuilder. You can configure it so that it will automatically run your custom scripts before and after your tests execute.  To do so, create a repository that has the following format:
+If you need specific packages installed or services running, there is a way to get that accomplished with PackageBuilder. You can configure it so that it will automatically run your custom scripts before and after your tests execute.  To do so, create a CI test repository that has the following format:
 
 ```
 {Project Name}
@@ -7,7 +7,7 @@ If you need specific packages installed or services running, there is a way to g
    - osx
 ```
 
-{Project Name} is the name of your repository that you will be using the test script repository with.  For example if your repository was named "TESTME" then the directory structure layout in the test script repository will be the following:
+{Project Name} is the name of your repository that you will be using the test CI test repository with.  For example if your repository was named "TESTME" then the directory structure layout in the CI test repository will be the following:
 
 ```
 TESTME
@@ -16,9 +16,9 @@ TESTME
    - osx
 ```
 
-An example of a test script repository can be viewed at the following URL: https://github.com/IBM-Swift/Kitura-CI
+An example of a CI test repository can be viewed at the following URL: https://github.com/IBM-Swift/Kitura-CI
 
-In the example repository listed above you will find folders for two projects, Kitura-Session-Redis and Kitura-redis.  These contain the scripts needed to update the system so that their test cases run.  Under the common, linux, and osx folders you can have the following files:
+In the `Kitura-CI` repository, you will find folders for two projects, Kitura-Session-Redis and Kitura-redis.  These contain the scripts needed to update the system so that their test cases run.  Under the `common`, `linux`, and `osx` folders you can have the following files:
 
 ```
 before_tests.sh
