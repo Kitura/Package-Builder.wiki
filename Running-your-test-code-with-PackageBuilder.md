@@ -1,4 +1,4 @@
-If you need specific packages installed or services running, there is a way to get that accomplished with PackageBuilder. You can configure it so that it will automatically run your custom scripts before and after your tests execute.  To do so, create a test script repository that has the following format:
+If you need specific packages installed or services running, there is a way to get that accomplished with PackageBuilder. You can configure it so that it will automatically run your custom scripts before and after your tests execute.  To do so, create a repository that has the following format:
 
 ```
 {Project Name}
